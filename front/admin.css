@@ -1,0 +1,44 @@
+body {
+            padding: 20px;
+        }
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+        form {
+            display: grid;
+            gap: 10px;
+            max-width: 420px;
+            margin-bottom: 30px;
+        }
+
+        input,
+        textarea,
+        button {
+            padding: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+.panel {
+    background-color: #e77f2a;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+}
