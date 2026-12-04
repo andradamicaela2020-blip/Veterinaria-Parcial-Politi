@@ -121,7 +121,7 @@ const updateProducto = (req, res) => {
 
     const query = `
         UPDATE productos
-        SET nombre = ?, descripcion = ?, precio = ?, stock = ?, imagen = ?, fecha_vencimiento = ?, id_categoria = ?, id_marca = ?, id_tipo = ?
+        SET nombre = ?, descripcion = ?, precio = ?, stock = ?, imagen = COALESCE(?, imagen), fecha_vencimiento = ?, id_categoria = ?, id_marca = ?, id_tipo = ?
         WHERE id_producto = ?
     `;
 

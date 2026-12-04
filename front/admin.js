@@ -117,7 +117,7 @@ function obtenerDatosFormulario() {
         descripcion: document.getElementById('descripcion').value,
         precio: Number(document.getElementById('precio').value),
         stock: Number(document.getElementById('stock').value),
-        imagen: document.getElementById('imagen').value || null,
+        imagen: null,
         fecha_vencimiento: document.getElementById('fecha_vencimiento').value || null,
         id_categoria: Number(document.getElementById('id_categoria').value),
         id_marca: Number(document.getElementById('id_marca').value),
@@ -131,7 +131,6 @@ function cargarProductoEnFormulario(producto) {
     document.getElementById('descripcion').value = producto.descripcion || '';
     document.getElementById('precio').value = producto.precio;
     document.getElementById('stock').value = producto.stock;
-    document.getElementById('imagen').value = producto.imagen || '';
     document.getElementById('fecha_vencimiento').value = producto.fecha_vencimiento
         ? producto.fecha_vencimiento.slice(0, 10)
         : '';
