@@ -15,12 +15,12 @@ const detalleVenta = document.getElementById('detalle-venta');
 const tituloFormulario = document.getElementById('titulo-formulario');
 const btnCancelar = document.getElementById('btn-cancelar');
 const seccionCrearProducto = document.getElementById('seccion-crear-producto');
-const seccionProductos = document.getElementById('seccion-productos');
 const seccionVentas = document.getElementById('seccion-ventas');
 
 document.addEventListener('DOMContentLoaded', async () => {
     await cargarProductosAdmin();
     await cargarVentasAdmin();
+    mostrarSeccion('crear-producto');
 });
 
 form.addEventListener('submit', async (event) => {
@@ -61,9 +61,21 @@ form.addEventListener('submit', async (event) => {
 btnCancelar.addEventListener('click', limpiarFormulario);
 
 function mostrarSeccion(seccion) {
-    seccionCrearProducto.hidden = seccion !== 'crear-producto';
-    seccionProductos.hidden = seccion !== 'productos';
+    seccionCrearProducto.hidden = seccion === 'ventas';
     seccionVentas.hidden = seccion !== 'ventas';
+
+    document.querySelectorAll('.nav-button').forEach(boton => {
+        boton.classList.toggle('activo', boton.dataset.seccion === seccion);
+    });
+
+    if (seccion === 'productos') {
+        document.getElementById('tabla-productos-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
+function nuevoProducto() {
+    limpiarFormulario();
+    document.getElementById('nombre').focus();
 }
 
 async function cargarProductosAdmin() {
@@ -79,13 +91,15 @@ async function cargarProductosAdmin() {
             fila.innerHTML = `
                 <td>${producto.id_producto}</td>
                 <td>${producto.nombre}</td>
-                <td>$${producto.precio}</td>
+                <td>$${Number(producto.precio).toLocaleString('es-AR')}</td>
                 <td>${producto.stock}</td>
-                <td>${producto.categoria}</td>
-                <td>${producto.marca}</td>
+                <td>${producto.categoria || '-'}</td>
+                <td>${producto.marca || '-'}</td>
                 <td>
-                    <button onclick='cargarProductoEnFormulario(${JSON.stringify(producto)})'>Editar</button>
-                    <button onclick='eliminarProducto(${producto.id_producto})'>Eliminar</button>
+                    <div class="acciones-tabla">
+                        <button class="boton-editar" type="button" onclick='cargarProductoEnFormulario(${JSON.stringify(producto).replace(/'/g, "&#39;")})'>Editar</button>
+                        <button class="boton-eliminar" type="button" onclick='eliminarProducto(${producto.id_producto})'>Eliminar</button>
+                    </div>
                 </td>
             `;
 
@@ -126,7 +140,9 @@ function cargarProductoEnFormulario(producto) {
     document.getElementById('id_tipo').value = producto.id_tipo;
 
     tituloFormulario.textContent = 'Editar producto';
-    mostrarSeccion('productos');
+    btnCancelar.hidden = false;
+    mostrarSeccion('crear-producto');
+    document.querySelector('.panel-formulario').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 async function eliminarProducto(idProducto) {
@@ -163,6 +179,7 @@ function limpiarFormulario() {
     form.reset();
     document.getElementById('id_producto').value = '';
     tituloFormulario.textContent = 'Crear producto';
+    btnCancelar.hidden = true;
 }
 
 async function cargarVentasAdmin() {
@@ -180,11 +197,11 @@ async function cargarVentasAdmin() {
             const fila = document.createElement('tr');
 
             fila.innerHTML = `
-                <td>${venta.id_venta}</td>
+                <td>#${venta.id_venta}</td>
                 <td>${venta.fecha}</td>
-                <td>$${venta.total}</td>
+                <td>$${Number(venta.total).toLocaleString('es-AR')}</td>
                 <td>
-                    <button onclick="verDetalleVenta(${venta.id_venta})">Ver detalle</button>
+                    <button class="detalle-boton" type="button" onclick="verDetalleVenta(${venta.id_venta})">Ver detalle</button>
                 </td>
             `;
 
@@ -211,17 +228,18 @@ async function verDetalleVenta(idVenta) {
         }
 
         let html = `
-            <h3>Venta #${idVenta}</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Producto</th>
-                        <th>Cantidad</th>
-                        <th>Precio unitario</th>
-                        <th>Subtotal</th>
-                    </tr>
-                </thead>
-                <tbody>
+            <h3>Detalle de venta #${idVenta}</h3>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
         `;
 
         detalles.forEach(detalle => {
@@ -229,15 +247,16 @@ async function verDetalleVenta(idVenta) {
                 <tr>
                     <td>${detalle.producto}</td>
                     <td>${detalle.cantidad}</td>
-                    <td>$${detalle.precio_unitario}</td>
-                    <td>$${detalle.subtotal}</td>
+                    <td>$${Number(detalle.precio_unitario).toLocaleString('es-AR')}</td>
+                    <td>$${Number(detalle.subtotal).toLocaleString('es-AR')}</td>
                 </tr>
             `;
         });
 
         html += `
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            </div>
         `;
 
         detalleVenta.innerHTML = html;

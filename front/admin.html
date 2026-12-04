@@ -4,99 +4,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - TucuPet</title>
+    <title>Administración - TucuPet</title>
     <link rel="stylesheet" href="./admin.css">
 </head>
 
 <body>
     <header>
-        <h1>Panel administrador</h1>
         <nav>
-            <button class="panel" type="button" onclick="mostrarSeccion('crear-producto')">Crear producto</button>
-            <button class="panel" type="button" onclick="mostrarSeccion('productos')">Productos</button>
-            <button class="panel" type="button" onclick="mostrarSeccion('ventas')">Ventas</button>
-            <a href="index.html">Volver a la tienda</a>
+            <div class="nav-container">
+                <a href="index.html" class="logo" aria-label="Ir a la tienda">
+                    <img class="logo" src="img/LogoTucupets.png" alt="TucuPet">
+                </a>
+
+                <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false">☰</button>
+                <ul class="nav-links" id="navLinks" aria-label="Administración">
+                    <li><button class="nav-button activo" type="button" data-seccion="crear-producto" onclick="mostrarSeccion('crear-producto')">Crear y ver productos</button></li>
+                    <li><button class="nav-button" type="button" data-seccion="ventas" onclick="mostrarSeccion('ventas')">Ventas</button></li>
+                    <li><a class="volver" href="index.html">Volver a la tienda</a></li>
+                </ul>
+            </div>
         </nav>
     </header>
 
-    <main>
-        <section class="ingresarproducto" id="seccion-crear-producto">
-            <h2 id="titulo-formulario">Crear producto</h2>
+    <main class="admin-main">
+        <section class="contenido-admin" id="seccion-crear-producto">
+            <div class="encabezado-seccion">
+                <div>
+                    <h1 id="titulo-formulario">Crear producto</h1>
+                </div>
+            </div>
 
-            <form id="form-producto">
-                <input type="hidden" id="id_producto">
+            <div class="productos-layout">
+                <aside class="panel-formulario">
+                    <form id="form-producto">
+                        <input type="hidden" id="id_producto">
 
-                <label for="nombre">Nombre</label>
-                <input type="text" id="nombre" required>
+                        <div class="campo">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" required>
+                        </div>
 
-                <label for="descripcion">Descripcion</label>
-                <textarea id="descripcion"></textarea>
+                        <div class="campo">
+                            <label for="descripcion">Descripción</label>
+                            <textarea id="descripcion" rows="3"></textarea>
+                        </div>
 
-                <label for="precio">Precio</label>
-                <input type="number" id="precio" step="0.01" required>
+                        <div class="campos-dos-columnas">
+                            <div class="campo">
+                                <label for="precio">Precio</label>
+                                <input type="number" id="precio" step="0.01" min="0" required>
+                            </div>
+                            <div class="campo">
+                                <label for="stock">Stock</label>
+                                <input type="number" id="stock" min="0" required>
+                            </div>
+                        </div>
 
-                <label for="stock">Stock</label>
-                <input type="number" id="stock" required>
+                        <div class="campo">
+                            <label for="imagen">Imagen</label>
+                            <input type="text" id="imagen" placeholder="producto.jpg">
+                        </div>
 
-                <label for="imagen">Imagen</label>
-                <input type="text" id="imagen" placeholder="producto.jpg">
+                        <div class="campo">
+                            <label for="fecha_vencimiento">Fecha de vencimiento</label>
+                            <input type="date" id="fecha_vencimiento">
+                        </div>
 
-                <label for="fecha_vencimiento">Fecha vencimiento</label>
-                <input type="date" id="fecha_vencimiento">
+                        <div class="campos-tres-columnas">
+                            <div class="campo">
+                                <label for="id_categoria">Categoría</label>
+                                <input type="number" id="id_categoria" min="1" required>
+                            </div>
+                            <div class="campo">
+                                <label for="id_marca">Marca</label>
+                                <input type="number" id="id_marca" min="1" required>
+                            </div>
+                            <div class="campo">
+                                <label for="id_tipo">Tipo mascota</label>
+                                <input type="number" id="id_tipo" min="1" required>
+                            </div>
+                        </div>
 
-                <label for="id_categoria">ID categoria</label>
-                <input type="number" id="id_categoria" required>
+                        <div class="acciones-formulario">
+                            <button class="boton-guardar" type="submit">Guardar producto</button>
+                            <button class="boton-secundario" type="button" id="btn-cancelar" hidden>Cancelar edición</button>
+                        </div>
+                    </form>
+                </aside>
 
-                <label for="id_marca">ID marca</label>
-                <input type="number" id="id_marca" required>
+                <section class="panel-tabla" id="tabla-productos-panel">
+                    <div class="tabla-titulo">
+                        <div>
+                            <h2>Productos cargados</h2>
+                        </div>
+                        <button class="boton-nuevo" type="button" onclick="nuevoProducto()">+ Nuevo producto</button>
+                    </div>
 
-                <label for="id_tipo">ID tipo mascota</label>
-                <input type="number" id="id_tipo" required>
-
-                <button type="submit">Guardar producto</button>
-                <button type="button" id="btn-cancelar">Cancelar edicion</button>
-            </form>
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Precio</th>
+                                    <th>Stock</th>
+                                    <th>Categoría</th>
+                                    <th>Marca</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-productos"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
         </section>
 
-        <section id="seccion-productos" hidden>
-            <h2>Productos cargados</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Precio</th>
-                        <th>Stock</th>
-                        <th>Categoria</th>
-                        <th>Marca</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody id="tabla-productos"></tbody>
-            </table>
-        </section>
+        <section class="contenido-admin" id="seccion-ventas" hidden>
+            <div class="encabezado-seccion">
+                <div>
+                    <p class="etiqueta">Registro comercial</p>
+                    <h1>Ventas realizadas</h1>
+                </div>
+            </div>
 
-        <section id="seccion-ventas" hidden>
-            <h2>Ventas realizadas</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Fecha</th>
-                        <th>Total</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody id="tabla-ventas"></tbody>
-            </table>
+            <div class="ventas-layout">
+                <section class="panel-tabla ventas-tabla">
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Fecha</th>
+                                    <th>Total</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-ventas"></tbody>
+                        </table>
+                    </div>
+                </section>
 
-            <h2>Detalle de venta</h2>
-            <div id="detalle-venta">
-                <p>Selecciona una venta para ver el detalle.</p>
+                <section class="detalle-venta" id="detalle-venta">
+                    <p>Selecciona una venta para ver el detalle.</p>
+                </section>
             </div>
         </section>
     </main>
 
+    <script src="./nav.js"></script>
     <script src="./admin.js"></script>
 </body>
 
